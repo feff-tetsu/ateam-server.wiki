@@ -3,6 +3,11 @@
 ユーザーはログインするとアクセストークンが発行されます。  
 ex.`"access_token": "1:VsJUbyYQiwn-LcR1Hma2"`  
 これをAPIのヘッダーにつけることによって他のAPIを叩くことができるようになります
+API Header
+```
+Authorization: user_id:hogehoge
+Content-Type: application/json
+```
 ## User
 ### ユーザー登録
 送信
