@@ -8,6 +8,28 @@ API Header
 Authorization: user_id:hogehoge
 Content-Type: application/json
 ```
+
+  
+## 現在実装されているAPI
+```
+login         POST   /login(.:format)                       
+user_baggages GET    /users/:user_id/baggages(.:format)     
+              POST   /users/:user_id/baggages(.:format)     
+ user_baggage GET    /users/:user_id/baggages/:id(.:format) 
+              PATCH  /users/:user_id/baggages/:id(.:format)
+              PUT    /users/:user_id/baggages/:id(.:format)
+              DELETE /users/:user_id/baggages/:id(.:format)
+        users GET    /users(.:format)                      
+              POST   /users(.:format)                      
+         user GET    /users/:id(.:format)                  
+     baggages GET    /baggages(.:format)                   
+              POST   /baggages(.:format)                   
+      baggage GET    /baggages/:id(.:format)               
+              PATCH  /baggages/:id(.:format)               
+              PUT    /baggages/:id(.:format)               
+              DELETE /baggages/:id(.:format)               
+              POST   /rental/:id(.:format)                 
+```
 ## User
 ### ユーザー登録
 送信
@@ -63,3 +85,26 @@ GET /users/:id
   
 とりあえずユーザー周りはこんなところで良いのでは
 
+## Baggage 商品（服）周り
+### 自分の服の登録
+送信
+```
+PUT /baggages
+{
+    "baggage":
+        {
+	    "name": "test1",
+	    "user_id": "1"
+	}
+}
+```
+レスポンス
+```
+{
+    "id": 1,
+    "name": "test1"
+}
+```
+### 自分の預けていた服を取り戻す(不要かも)
+### 服を借りる
+### 服をカートに入れる
