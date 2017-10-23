@@ -110,7 +110,7 @@ PUT /baggages
 ```
 GET /baggages/(:id)
 ```
-レスポンス
+レスポンス  
 idあり
 ```
 {
