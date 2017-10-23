@@ -48,6 +48,7 @@ POST /users
     "email": "test@test",
     "token_type": "Bearer",
     "user_id": 1,
+    "points": 1000,
     "access_token": "1:VsJUbyYQiwn-LcR1Hma2"
 }
 ```
@@ -63,6 +64,7 @@ POST /login?email=hogehoge&password=my_password
     "email": "test@test",
     "token_type": "Bearer",
     "user_id": 1,
+    "points": 10000,
     "access_token": "1:VsJUbyYQiwn-LcR1Hma2"
 }
 ```
@@ -77,7 +79,8 @@ GET /users/:id
     "id": 1,
     "email": "test@test",
     "created_at": "2017-10-22T02:20:33.265Z",
-    "updated_at": "2017-10-22T06:20:21.609Z"
+    "updated_at": "2017-10-22T06:20:21.609Z",
+    "points": 100003200
 }
 ```
 ユーザーのプロパティについては適宜増やします
@@ -153,3 +156,41 @@ idなし
 ### 自分の預けていた服を取り戻す(不要かも)
 ### 服を借りる
 ### 服をカートに入れる
+### カートに入れた服をレンタルする
+```
+POST /users/:user_id/carts/:cart_id/rental
+
+↑これは結構ハードルが高くて,  
+(カートの中にBaggageが１個以上入っている) and (その中にレンタル中のものがない(全てのbaggageについてrental_enabled: true)) and (User.points > カート中のBaggage.pointsの合計)の時のみ200が返り、それ以外は500
+
+考えとしてはポイントの合計が足りない時だけエラーハンドリングして、課金ページに飛ばすのが良い気がしている
+```
+レスポンス
+```
+[
+    {
+        "id": 1,
+        "name": "test1",
+        "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+        "rental_enabled": false
+    },
+    {
+        "id": 2,
+        "name": "test2",
+        "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+        "rental_enabled": false
+    },
+    {
+        "id": 3,
+        "name": "test3",
+        "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+        "rental_enabled": false
+    },
+    {
+        "id": 4,
+        "name": "test4",
+        "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+        "rental_enabled": false
+    }
+]
+```
