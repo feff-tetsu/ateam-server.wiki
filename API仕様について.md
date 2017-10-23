@@ -105,6 +105,50 @@ PUT /baggages
     "name": "test1"
 }
 ```
-### 自分の預けていた服を取り戻す(不要かも)
+### 服の情報をみる
+送信
+```
+GET /baggages/(:id)
+```
+レスポンス
+idあり
+```
+{
+    "id": 1,
+    "name": "test1",
+    "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+    "rental_enabled": true
+}
+```
+idなし
+```
+
+### 自[
+    {
+        "id": 1,
+        "name": "test1",
+        "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+        "rental_enabled": true
+    },
+    {
+        "id": 2,
+        "name": "test2",
+        "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+        "rental_enabled": true
+    },
+    {
+        "id": 3,
+        "name": "test3",
+        "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+        "rental_enabled": true
+    },
+    {
+        "id": 4,
+        "name": "test4",
+        "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+        "rental_enabled": true
+    }
+]
+```分の預けていた服を取り戻す(不要かも)
 ### 服を借りる
 ### 服をカートに入れる
