@@ -161,7 +161,10 @@ idなし
 POST /users/:user_id/carts/:cart_id/rental
 
 ↑これは結構ハードルが高くて,  
-(カートの中にBaggageが１個以上入っている) and (その中にレンタル中のものがない(全てのbaggageについてrental_enabled: true)) and (User.points > カート中のBaggage.pointsの合計)の時のみ200が返り、それ以外は500
+(カートの中にBaggageが１個以上入っている) and 
+(その中にレンタル中のものがない(全てのbaggageについてrental_enabled: true)) and 
+(User.points > カート中のBaggage.pointsの合計)
+の時のみ200が返り、それ以外は500
 
 考えとしてはポイントの合計が足りない時だけエラーハンドリングして、課金ページに飛ばすのが良い気がしている
 ```
