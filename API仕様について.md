@@ -223,7 +223,7 @@ GET /users/:user_id/baggages
 ### 服をカートに入れる
 ### カートに入れた服をレンタルする
 ```
-POST /users/:user_id/carts/:cart_id/rental
+POST /users/:user_id/rental
 
 ↑これは結構ハードルが高くて,  
 (カートの中にBaggageが１個以上入っている) and 
