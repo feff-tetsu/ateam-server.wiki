@@ -221,6 +221,26 @@ GET /users/:user_id/baggages
 ]
 ```
 ### 服をカートに入れる
+送信
+```
+POST /users/:user_id/baggages/:baggage_id/add_cart
+```
+レスポンス
+```
+[
+    {
+        "id": 7,
+        "name": "test2-1",
+        "photo_url": "https://s3-ap-northeast-1.amazonaws.com/ateam-demoapp/22318900039_d7233ca6d1_q.jpg",
+        "rental_enabled": true,
+        "points": 500,
+        "sex": "men",
+        "size": "s",
+        "genre": null
+    }
+]
+```
+ちなみに、すでにお気に入りに追加されている奴を追加すると200が返るけどレスポンスは変わりません
 ### カートに入れた服をレンタルする
 ```
 POST /users/:user_id/rental
