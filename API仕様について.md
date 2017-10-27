@@ -12,23 +12,31 @@ Content-Type: application/json
   
 ## 現在実装されているAPI
 ```
-login         POST   /login(.:format)                       
-user_baggages GET    /users/:user_id/baggages(.:format)     
-              POST   /users/:user_id/baggages(.:format)     
- user_baggage GET    /users/:user_id/baggages/:id(.:format) 
-              PATCH  /users/:user_id/baggages/:id(.:format)
-              PUT    /users/:user_id/baggages/:id(.:format)
-              DELETE /users/:user_id/baggages/:id(.:format)
-        users GET    /users(.:format)                      
-              POST   /users(.:format)                      
-         user GET    /users/:id(.:format)                  
-     baggages GET    /baggages(.:format)                   
-              POST   /baggages(.:format)                   
-      baggage GET    /baggages/:id(.:format)               
-              PATCH  /baggages/:id(.:format)               
-              PUT    /baggages/:id(.:format)               
-              DELETE /baggages/:id(.:format)               
-              POST   /rental/:id(.:format)                 
+                    login POST   /login(.:format)                                            
+            ポイントを増やす PUT    /users/:user_id/get_point(.:format)                         
+   レンタルしている商品を見る POST   /users/:user_id/rental(.:format)                            
+            お気に入りを見る GET    /users/:user_id/favorites(.:format)                         
+            自分のカゴを見る GET    /users/:user_id/carts(.:format)                             
+　　　　　　　お気に入りに追加 POST   /users/:user_id/baggages/:baggage_id/add_favorite(.:format) 
+　　　     お気に入りから削除 POST   /users/:user_id/baggages/:baggage_id/remove_favorite
+                 カゴに追加 POST   /users/:user_id/baggages/:baggage_id/add_cart(.:format)
+               かごから削除 POST   /users/:user_id/baggages/:baggage_id/remove_cart    
+       自分の預けた商品を見る GET    /users/:user_id/baggages(.:format)                          
+                          POST   /users/:user_id/baggages(.:format)                          
+       自分の預けた商品の詳細 GET    /users/:user_id/baggages/:id(.:format)                      
+                          PATCH  /users/:user_id/baggages/:id(.:format)                      
+                          PUT    /users/:user_id/baggages/:id(.:format)                      
+                          DELETE /users/:user_id/baggages/:id(.:format)                      
+                    users GET    /users(.:format)                                            
+                          POST   /users(.:format)                                            
+                     user GET    /users/:id(.:format)                                        
+                 baggages GET    /baggages(.:format)                                         
+                          POST   /baggages(.:format)                                         
+                  baggage GET    /baggages/:id(.:format)                                     
+                          PATCH  /baggages/:id(.:format)                                     
+                          PUT    /baggages/:id(.:format)                                     
+                          DELETE /baggages/:id(.:format)                                     
+                   search GET    /search(.:format)                                           
 ```
 ## User
 ### ユーザー登録
